@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="description" content="A stacking tape calculator for auditing lists of amounts.">
+  <title>Stacking Calculator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4efe4'/%3E%3Cpath d='M16 23h32M16 41h32' stroke='%231f1c18' stroke-width='3'/%3E%3Cpath d='M42 17l6 6-6 6M22 35l-6 6 6 6' fill='none' stroke='%23b4472d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="history-panel" aria-label="Tape">
+      <header class="history-header">
+        <h1 class="app-title">Stacking Calculator</h1>
+        <button
+          type="button"
+          class="grouping-toggle"
+          id="grouping-toggle"
+          aria-pressed="true"
+          aria-label="Thousands separators"
+          title="Toggle thousands separators"
+        >1.000</button>
+      </header>
+      <p class="hint" id="edit-hint">Double-tap a number to edit</p>
+      <div class="tape-scroll" id="tape" role="region" aria-label="Calculation tape" tabindex="0">
+        <div class="tape-inner" id="tape-inner"></div>
+      </div>
+    </section>
+
+    <section class="calculator-panel" aria-label="Calculator">
+      <div class="display" id="display">
+        <div class="edit-bar" id="edit-bar" hidden>
+          <span class="edit-label">Editing</span>
+          <div class="edit-actions">
+            <button type="button" class="edit-button edit-cancel" id="edit-cancel">Cancel</button>
+            <button type="button" class="edit-button edit-done" id="edit-done">Done</button>
+          </div>
+        </div>
+        <div class="readout" id="readout" role="status" aria-live="polite" aria-atomic="true">0</div>
+        <div class="display-message" id="display-message" role="alert" hidden></div>
+      </div>
+
+      <div class="keypad" id="keypad" role="group" aria-label="Keypad">
+        <button type="button" class="key key--utility" data-key="clear" id="clear-key" aria-label="Clear tape">AC</button>
+        <button type="button" class="key key--utility key--icon" data-key="backspace" aria-label="Backspace">
+          <svg class="key-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7Z"/>
+            <path d="m12.5 9 5 6m0-6-5 6"/>
+          </svg>
+        </button>
+        <button type="button" class="key key--utility" data-key="percent" aria-label="Percent">%</button>
+        <button type="button" class="key key--operator" data-key="/" aria-label="Divide">÷</button>
+
+        <button type="button" class="key key--digit" data-key="7">7</button>
+        <button type="button" class="key key--digit" data-key="8">8</button>
+        <button type="button" class="key key--digit" data-key="9">9</button>
+        <button type="button" class="key key--operator" data-key="*" aria-label="Multiply">×</button>
+
+        <button type="button" class="key key--digit" data-key="4">4</button>
+        <button type="button" class="key key--digit" data-key="5">5</button>
+        <button type="button" class="key key--digit" data-key="6">6</button>
+        <button type="button" class="key key--operator" data-key="-" aria-label="Subtract">−</button>
+
+        <button type="button" class="key key--digit" data-key="1">1</button>
+        <button type="button" class="key key--digit" data-key="2">2</button>
+        <button type="button" class="key key--digit" data-key="3">3</button>
+        <button type="button" class="key key--operator" data-key="+" aria-label="Add">+</button>
+
+        <button type="button" class="key key--digit key--zero" data-key="0">0</button>
+        <button type="button" class="key key--decimal" data-key="." id="decimal-key" aria-label="Decimal separator">.</button>
+        <button type="button" class="key key--equals" data-key="=" aria-label="Equals">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="format.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
