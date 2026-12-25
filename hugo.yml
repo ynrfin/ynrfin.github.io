@@ -1,28 +1,74 @@
 baseURL: https://ynrfin.com/
 languageCode: en-us
 title: ynrfin's blog
-theme: PaperMod
+theme: terminal
 description: Man on search of Fun Things
 
-params:
-  dateFormat: "2006-01-02 "
-  defaultTheme: auto
-  homeInfoParams:
-    Title: Hello There!!
-    Content: Man on search of Fun Things
-  socialIcons: # optional
-    - name: "github"
-      url: "https://github.com/ynrfin"
-    - name: "linkedin"
-      url: "https://www.linkedin.com/in/yanuar-arifin-866870193/"
-    - name: "email"
-      url: "mailto:contact@ynrfin.com"
-  ShowCodeCopyButtons: true
-  ShowPostNavLinks: true
+pagination:
+  pagerSize: 5
 
-# PaperMod config for search
-outputs:
-  home:
-    - HTML
-    - RSS
-    - JSON # necessary for search
+# Required for Chroma and the theme's custom syntax highlighting.
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true
+
+params:
+  # Directory name of the main content shown on the index page.
+  contentTypeName: blogs
+  showMenuItems: 3
+  showLanguageSelector: false
+  fullWidthTheme: false
+  centerTheme: false
+  autoCover: true
+  showLastUpdated: false
+  readingTime: true
+  dateFormat: "2006-01-02"
+
+languages:
+  en:
+    languageName: English
+    title: ynrfin's blog
+    params:
+      subtitle: Man on search of Fun Things
+      keywords: ""
+      menuMore: Show more
+      readMore: Read more
+      readOtherPosts: Read other posts
+      newerPosts: Newer posts
+      olderPosts: Older posts
+      missingContentMessage: Page not found...
+      missingBackButtonLabel: Back to home page
+      minuteReadingTime: min read
+      words: words
+      logo:
+        logoText: ynrfin
+        logoHomeLink: /
+    menu:
+      main:
+        - identifier: blogs
+          name: Blogs
+          url: /blogs/
+          weight: 10
+        - identifier: cheatsheets
+          name: Cheatsheets
+          url: /cheatsheets/
+          weight: 20
+        - identifier: tools
+          name: Tools
+          url: /tools/
+          weight: 30
+        - identifier: github
+          name: GitHub
+          url: https://github.com/ynrfin
+          weight: 40
+        - identifier: linkedin
+          name: LinkedIn
+          url: https://www.linkedin.com/in/yanuar-arifin-866870193/
+          weight: 50
+        - identifier: email
+          name: Email
+          url: mailto:contact@ynrfin.com
+          weight: 60
